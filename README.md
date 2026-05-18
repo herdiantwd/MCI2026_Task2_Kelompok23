@@ -22,6 +22,8 @@ docker-compose up -d --build
 
 Buka Airflow UI → cari DAG `orders_realtime_pipeline` → aktifkan toggle → trigger manual atau tunggu jadwal otomatis (setiap 10 menit).
 
+![airflow](src/airflow.png)
+
 **4. Verifikasi data di ClickHouse:**
 
 ```bash
@@ -63,6 +65,8 @@ Tabel akhir `analytics.orders_top_products` berisi:
 
 ### Visualisasi Data per Tipe Grafik
 
+![metabase](src/metabase.png)
+
 Berikut adalah query-query terpilih yang divisualisasikan di Metabase, dikelompokkan berdasarkan tipe grafik beserta deskripsi hasil visualisasinya.
 
 ---
@@ -70,22 +74,24 @@ Berikut adalah query-query terpilih yang divisualisasikan di Metabase, dikelompo
 
 **Query:**
 ```sql
--- Q8: Top 10 produk paling banyak dipesan
+-- Top 10 produk paling banyak dipesan
 SELECT product_name, total_orders
 FROM analytics.orders_top_products
 ORDER BY total_orders DESC
 LIMIT 10;
+```
+![barchart1](src/barchart1.png)
 
--- Q10: Top 10 produk dengan unique users terbanyak
+```sql
+-- Top 10 produk dengan unique users terbanyak
 SELECT product_name, unique_users
 FROM analytics.orders_top_products
 ORDER BY unique_users DESC
 LIMIT 10;
 ```
+![barchart2](src/barchart2.png)
 
-<!-- Masukkan screenshot Bar Chart Q8 & Q10 di sini -->
-
-Bar chart vertikal dengan jelas memisahkan produk-produk "Best Seller" dari sisanya. Produk seperti Banana dan Bag of Organic Bananas mendominasi peringkat teratas baik dari sisi total orders maupun unique users, menandakan produk ini tidak hanya dibeli dalam volume besar tetapi juga diminati oleh banyak pelanggan berbeda.
+Bar chart vertikal memisahkan produk-produk "Best Seller" dari produk lainnya. Produk seperti Banana dan Bag of Organic Bananas mendominasi peringkat teratas baik dari sisi total orders maupun unique users, menandakan produk ini tidak hanya dibeli dalam volume besar tetapi juga diminati oleh banyak pelanggan berbeda.
 
 ---
 
@@ -93,14 +99,14 @@ Bar chart vertikal dengan jelas memisahkan produk-produk "Best Seller" dari sisa
 
 **Query:**
 ```sql
--- Q11: Top 15 produk by total orders
+-- Top 15 produk by total orders
 SELECT product_name, total_orders
 FROM analytics.orders_top_products
 ORDER BY total_orders DESC
 LIMIT 15;
 ```
 
-<!-- Masukkan screenshot Horizontal Bar Chart Q11 di sini -->
+![horbar](src/horbar.png)
 
 Format horizontal memudahkan pembacaan nama produk yang panjang. Visualisasi ini mengonfirmasi bahwa terdapat penurunan volume yang signifikan setelah 5 produk teratas, menunjukkan konsentrasi permintaan pada sejumlah kecil produk unggulan.
 
@@ -110,12 +116,12 @@ Format horizontal memudahkan pembacaan nama produk yang panjang. Visualisasi ini
 
 **Query:**
 ```sql
--- Q14: Total orders vs unique users
+-- Total orders vs unique users
 SELECT product_name, total_orders, unique_users
 FROM analytics.orders_top_products;
 ```
 
-<!-- Masukkan screenshot Scatter Plot Q14 di sini -->
+![horbar](src/horbar.png)
 
 Scatter plot menunjukkan korelasi positif antara total orders dan unique users — produk yang lebih sering dipesan cenderung dipesan oleh lebih banyak pengguna unik. Titik-titik outlier di pojok kanan atas merepresentasikan produk-produk primadona, sementara mayoritas produk bergerombol di area kiri bawah (long tail).
 
@@ -125,13 +131,13 @@ Scatter plot menunjukkan korelasi positif antara total orders dan unique users �
 
 **Query:**
 ```sql
--- Q18: Line chart total orders
+-- Line chart total orders
 SELECT product_name, total_orders
 FROM analytics.orders_top_products
 ORDER BY total_orders DESC;
 ```
 
-<!-- Masukkan screenshot Line Chart Q18 di sini -->
+![line](src/line.png)
 
 Line chart yang diurutkan secara descending memperlihatkan kurva distribusi *power law* (Prinsip Pareto). Kurva menurun dengan tajam dari kiri ke kanan, menegaskan bahwa sebagian kecil produk menyumbang mayoritas besar volume transaksi, sementara ratusan produk lainnya hanya terjual dalam jumlah minimal.
 
@@ -141,19 +147,22 @@ Line chart yang diurutkan secara descending memperlihatkan kurva distribusi *pow
 
 **Query:**
 ```sql
--- Q22: Proporsi produk per department
+-- Proporsi produk per department
 SELECT department, COUNT(*)
 FROM analytics.orders_top_products
 GROUP BY department;
+```
 
--- Q23: Proporsi total orders per department
+![pie1](src/pie1.png)
+
+```sql
+-- Proporsi total orders per department
 SELECT department, SUM(total_orders)
 FROM analytics.orders_top_products
 GROUP BY department
 ORDER BY SUM(total_orders) DESC;
 ```
-
-<!-- Masukkan screenshot Pie/Donut Chart Q22 & Q23 di sini -->
+![pie2](src/pie2.png)
 
 Pie chart menunjukkan bahwa department `produce` (buah & sayur segar) dan `dairy eggs` mendominasi secara signifikan, baik dari sisi jumlah produk maupun total volume orders. Ini mengindikasikan bahwa platform ini digunakan pelanggan terutama untuk memenuhi kebutuhan bahan makanan pokok harian.
 
