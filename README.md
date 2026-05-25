@@ -121,7 +121,7 @@ SELECT product_name, total_orders, unique_users
 FROM analytics.orders_top_products;
 ```
 
-![horbar](src/horbar.png)
+![horbar](src/scatplot.png)
 
 Scatter plot menunjukkan korelasi positif antara total orders dan unique users — produk yang lebih sering dipesan cenderung dipesan oleh lebih banyak pengguna unik. Titik-titik outlier di pojok kanan atas merepresentasikan produk-produk primadona, sementara mayoritas produk bergerombol di area kiri bawah (long tail).
 
