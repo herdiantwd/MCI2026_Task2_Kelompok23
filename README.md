@@ -175,7 +175,7 @@ Dari keseluruhan rangkaian visualisasi yang telah dibuat, dapat ditarik beberapa
 
 1. Sebagian kecil produk (terutama dari department `produce` dan `dairy eggs`) menyumbang mayoritas besar volume transaksi. Distribusi *power law* terlihat jelas pada line chart dan area chart.
 
-2. Produk-produk segar dan organik seperti Banana, Organic Baby Spinach, dan Organic Strawberries tidak hanya memiliki total orders tertinggi, tetapi juga menunjukkan rasio reorder yang konsisten tinggi — menandakan bahwa pelanggan secara rutin membeli ulang produk-produk ini.
+2. Produk-produk segar dan organik seperti Banana, Organic Baby Spinach, dan Organic Strawberries tidak hanya memiliki total orders tertinggi, tetapi juga menunjukkan rasio reorder yang konsisten tinggi menandakan bahwa pelanggan secara rutin membeli ulang produk-produk ini.
 
 3. Baik dari sisi jumlah produk, volume orders, maupun unique users, department produk segar (buah & sayur) secara absolut mendominasi seluruh metrik. Ini mencerminkan karakteristik platform sebagai layanan belanja kebutuhan groceries harian.
 
